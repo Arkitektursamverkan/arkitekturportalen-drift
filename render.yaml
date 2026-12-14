@@ -36,7 +36,7 @@ services:
     name: portal-api
     runtime: image
     image:
-      url: ghcr.io/arkitektursamverkan/arkitekturportalen-api:0.29.0
+      url: ghcr.io/arkitektursamverkan/arkitekturportalen-api:0.48.1
     plan: starter
     region: frankfurt
     # Ögonblicksbilder och synkprofiler – på en och samma disk.
@@ -103,7 +103,7 @@ services:
     name: portal-web
     runtime: image
     image:
-      url: ghcr.io/arkitektursamverkan/arkitekturportalen-web:0.29.0
+      url: ghcr.io/arkitektursamverkan/arkitekturportalen-web:0.48.1
     plan: starter
     region: frankfurt
     healthCheckPath: /
@@ -206,7 +206,7 @@ services:
     name: arkitekten
     runtime: image
     image:
-      url: ghcr.io/arkitektursamverkan/arkitekten:0.28.0
+      url: ghcr.io/arkitektursamverkan/arkitekten:0.30.0
     plan: starter
     region: frankfurt
     healthCheckPath: /health
@@ -233,6 +233,13 @@ services:
       # Entra på portal-api: starta om arkitekten.
       - key: ARK_AUTH
         value: auto
+      # Gästkonton (B2B, konton ur en annan organisations Entra) släpps in
+      # när de är inbjudna i portalen: Användare → Bjud in externt konto.
+      # Samma lista gäller här. Ska ALLA gäster i katalogen kunna logga in i
+      # Arkitekten: ta bort kommentartecknen, eller lägg till variabeln
+      # under Environment.
+      # - key: ENTRA_TILLAT_GASTER
+      #   value: "1"
       # Publiceringen till portalen, över Renders interna nät. Arkitekten
       # anmäler också sin adress där och hämtar portalens adress och Entra.
       - key: EA_API_URL
